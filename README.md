@@ -1,35 +1,41 @@
-# mgit
+# mgit: Git CLI and terminal UI for log search and Git Flow
 
-A git wrapper CLI with rich log search filters (author, date range, message,
-path, branch, merges), a full git-flow branch model, and safety-railed
-merge/rebase/cherry-pick/stash helpers. Shells out to your system `git` —
-no bundled git implementation.
+`mgit` wraps your installed Git command. Use it to find commits by author,
+date, message, path, or branch, manage Git Flow branches, and inspect
+conflicts during a merge or rebase. An optional Textual terminal UI lets
+you browse history, status, branches, and conflicts from the same tool.
 
-## Install
+## Install from source
 
-    pip install -e .
+You need Git and Python 3.11 or later. In Termux, install those prerequisites
+with `pkg install git python` and check your Python version.
 
-Requires Python 3.11+.
+```bash
+git clone https://github.com/mmgghh/mgit.git
+cd mgit
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+mgit --help
+```
 
-### Termux
+Install from this checkout. The `mgit` name on PyPI belongs to a different
+project.
 
-    pkg install git python
-    pip install mgit
+## Quick start
 
-`mgit` has no compiled dependencies (`typer` + `rich`, both pure Python), so
-it installs the same way on Termux as on desktop Linux/macOS.
+Run these commands inside a Git repository:
 
-## Usage
+```bash
+mgit branch list
+mgit log --author alice --since '30 days ago' --no-merges
+mgit log --grep 'login' --path src/
+mgit diff --staged
+```
 
-    mgit branch list
-    mgit log --author=alice --since=2026-01-01 --until=2026-02-01
-    mgit flow init
-    mgit flow feature start login
-    mgit stash save "WIP"
-    mgit rebase continue
-
-Run `mgit --help` for the full command tree, or `mgit <group> --help` for
-any subcommand group's options.
+In a repository that uses Git Flow, run `mgit flow init` to configure the
+workflow and `mgit flow feature start login` to start a feature branch.
+Use `mgit <group> --help` for the available subcommands and flags.
 
 ## Configuration
 
@@ -53,9 +59,9 @@ are rebasing onto and "theirs" is your own commit — then diffs the two sides
 
 ## TUI
 
-An interactive Textual-based TUI is available as an optional extra:
+To add the interactive Textual terminal UI, run this from the source checkout:
 
-    pip install mgit[tui]
+    python -m pip install '.[tui]'
     mgit tui
 
 It has five tabs: Run (browse, fill in, and execute any mgit command,
@@ -66,3 +72,7 @@ resolved, `m` cycles the diff, `C`/`A` continue/abort — the TUI opens here
 when a conflict is in progress), Branches (list/switch, `Enter` to switch),
 and Log (a commit browser with author/since/until/grep filters, `d` on a
 commit to view its diff). Press `F1` for all keys.
+
+## License
+
+[MIT](LICENSE).
