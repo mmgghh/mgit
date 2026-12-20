@@ -45,8 +45,8 @@ an external `delta` binary when installed.
   diff widget.
 - `tests/` — mirrors packages (`cli/`, `core/`, `git/`, `tui/`, config tests);
   `tests/conftest.py` builds real temp git repos/remotes/conflict states.
-- `old/`, `.superpowers/`, `docs/superpowers/` — legacy/planning artifacts; do
-  not add or commit `docs/superpowers` (or similar plan/plugin docs).
+- `old/`, `.superpowers/`, `docs/superpowers/` — legacy/local planning
+  artifacts.
 
 ## Conventions and gotchas
 - Shell out to `git` only through `mgit.git.runner.run` / `run_bytes`; core
@@ -68,10 +68,8 @@ an external `delta` binary when installed.
   `sys.stdout.isatty()` rather than rich's terminal detection.
 - Real `git` is required on PATH for both runtime and tests; `delta` is optional
   (its tests skip when absent).
-- Unknown/legacy `ignore_me` directories must not be scanned or read.
 
 ## Verification checklist
 - `GIT_EDITOR=true pytest` passes; `tests/tui/` needs `textual`, and
   `tests/git/test_delta.py`'s `needs_delta` tests skip when `delta` is absent.
 - For CLI changes, check `mgit --help` and the affected `<group> --help`.
-- Keep changes minimal; remind the user about commit/push when changes are done.
